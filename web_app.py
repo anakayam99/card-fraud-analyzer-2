@@ -49,7 +49,7 @@ if uploaded_file is not None:
                 df.rename(columns={old_col: new_col}, inplace=True)
 
         if 'datetime' in df.columns:
-            df['datetime'] = pd.to_datetime(df['datetime'], errors='ignore')
+            df['datetime'] = pd.to_datetime(df['datetime'], errors='coerce')
             df = df.sort_values(by='datetime').reset_index(drop=True)
 
         # 3. PRIVACY FILTER
